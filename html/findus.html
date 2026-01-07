@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Theobroma Find Us</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #fff1e6;
+    color: #a67c52;
+    margin: 0;
+    padding: 0 ;
+  }
+  header {
+    background-color: #f4c1ad;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  header .logo {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 26px;
+    color: white;
+  }
+  
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-weight: 600;
+      font-size: 12px;
+      color: #a67c27;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #a67c27;
+      transition: color 0.3s ease;
+      padding: 4px 6px;
+      border-radius: 3px;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      color: #7f5c20;
+      outline: none;
+    }
+
+    nav form {
+      display: flex;
+      align-items: center;
+      border: 1px solid #c3a76e;
+      border-radius: 20px;
+      padding: 2px 10px;
+      background-color: #f1c3b0;
+    }
+
+    nav input[type="search"] {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 11px;
+      color: #a67c27;
+      width: 75px;
+      font-weight: 600;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      font-size: 14px;
+      color: #a67c27;
+      user-select: none;
+    }
+    nav button:hover,
+    nav button:focus {
+      color: #7f5c20;
+      outline: none;
+    }
+
+    nav a.order-online {
+      background-color: #f1c3b0;
+      border: 1px solid #c3a76e;
+      border-radius: 20px;
+      padding: 5px 18px;
+      color: #a67c27;
+      font-weight: 700;
+      font-size: 11px;
+      cursor: pointer;
+      user-select: none;
+    }
+    nav a.order-online:hover,
+    nav a.order-online:focus {
+      background-color: #deb48e;
+      color: #7f5c20;
+      outline: none;
+    }
+  .find-us-header {
+    text-align: center;
+    margin: 30px 0 10px 0;
+  }
+  .find-us-header h2 {
+    font-weight: 700;
+  }
+  .find-us-header .subtitle {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 30px;
+  }
+  .map-container {
+    display: flex;
+    justify-content: center;
+  }
+  #map {
+    height: 480px;
+    width: 770px;
+  }
+  .controls {
+    margin-left: 20px;
+    width: 220px;
+  }
+  .controls input[type="text"] {
+    width: 100%;
+    padding: 6px;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+  }
+  .controls label {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .controls input[type="range"] {
+    width: 100%;
+  }
+  .store-locator {
+    margin-top: 20px;
+  }
+  .show-all-btn {
+    font-size: 12px;
+    padding: 4px 10px;
+    background-color: #f4c1ad;
+    border: 1px solid #a67c52;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .show-all-btn:hover {
+    background-color: #eebd9a;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Sweet Crumbs</div>
+  <nav>
+    <a href="cake.html">home</a>
+    <a href="app.html">PRODUCTS</a>
+    <a href="findus.html">FIND US</a>
+    <a href="contact.html">CONTACT US</a>
+    <input type="search" placeholder="Search..." aria-label="Search" style="padding:3px 6px; border-radius:12px; border: 1px solid #a67c52; margin-left: 15px;" />
+    <button style="border: 1px solid #a67c52; border-radius: 12px; padding: 4px 12px; background-color: transparent; color: #a67c52; cursor:pointer;"><a href="app.html">ORDER ONLINE</a></button>
+  </nav>
+</header>
+
+<section class="find-us-header">
+  <h2>Find Us</h2>
+  <div style="color:#a67c52;">
+    &#x25C6;&#x25C6;&#x25C6;
+  </div>
+  <p class="subtitle">
+    We are present in over <b>250+</b> locations across <b>40+</b> cities. Find a Theobroma Bakery Shop Near You.
+  </p>
+</section>
+
+<div class="map-container">
+  <div id="map"></div>
+  <div class="controls">
+    <label for="searchBox">Search...</label>
+    <input type="text" id="searchBox" placeholder="Search for Location" />
+    <label for="radiusRange">Search Radius : <span id="radiusValue">5</span> km</label>
+    <input type="range" id="radiusRange" min="1" max="50" value="5" />
+    <div class="store-locator">
+      <b>STORE LOCATOR</b>
+      <button class="show-all-btn" onclick="showAllStores()">Show All</button>
+    </div>
+    <ul id="storeList"></ul>
+  </div>
+</div>
+
+<script>
+  // Dummy data for store locations
+  const stores = [
+    { name: "Theobroma Peer Gate", lat: 23.2544, lng: 77.4123 },
+    { name: "Theobroma Hamidia Hospital", lat: 23.2599, lng: 77.3970 },
+    // Add more stores as needed
+  ];
+
+  let map;
+  let markers = [];
+  let radiusCircle;
+
+  function initMap() {
+    const defaultCenter = {lat: 23.2544, lng: 77.4123}; // Peer Gate Area as center
+
+    map = new google.maps.Map(document.getElementById("map"), {
+      center: defaultCenter,
+      zoom: 14,
+    });
+
+    // Create markers for stores
+    stores.forEach(store => {
+      const marker = new google.maps.Marker({
+        position: {lat: store.lat, lng: store.lng},
+        map: map,
+        title: store.name,
+      });
+      markers.push(marker);
+    });
+
+    // Create initial radius circle
+    radiusCircle = new google.maps.Circle({
+      strokeColor: "#a67c52",
+      strokeOpacity: 0.6,
+      strokeWeight: 2,
+      fillColor: "#f4c1ad",
+      fillOpacity: 0.3,
+      map: map,
+      center: defaultCenter,
+      radius: 5000,
+    });
+  }
+
+  // Update radius and filter stores based on slider
+  document.getElementById('radiusRange').addEventListener('input', function() {
+    const radiusKm = this.value;
+    document.getElementById('radiusValue').textContent = radiusKm;
+    const radiusMeters = radiusKm * 1000;
+    radiusCircle.setRadius(radiusMeters);
+
+    // Filter markers based on radius
+    const center = radiusCircle.getCenter();
+    markers.forEach((marker, index) => {
+      const distance = google.maps.geometry.spherical.computeDistanceBetween(marker.getPosition(), center);
+      marker.setMap(distance <= radiusMeters ? map : null);
+    });
+  });
+
+  function showAllStores() {
+    markers.forEach(marker => marker.setMap(map));
+    const bounds = new google.maps.LatLngBounds();
+    markers.forEach(marker => bounds.extend(marker.getPosition()));
+    map.fitBounds(bounds);
+  }
+</script>
+
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=geometry&callback=initMap"></script>
+ <p>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Theobroma Footer</title>
+<style>
+  /* Scoped styles inside .theobroma-footer-wrapper */
+  .theobroma-footer-wrapper {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #030606;
+    background-color: #9cc9be;
+    padding: 20px;
+  }
+
+  .theo-footer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+
+  .theo-column {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .theo-logo-box {
+    max-width: 140px;
+    margin-bottom: 20px;
+  }
+  
+  .theo-logo-box img {
+    width: 100%;
+    border: 1px solid #c1ae8a;
+  }
+  
+  .theo-logo-text {
+    font-size: 10px;
+    color: #a99470;
+    letter-spacing: 1.5px;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  .theo-links-left,
+  .theo-links-right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .theo-links-left a,
+  .theo-links-right a {
+    color: #030606;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .theo-links-left a:hover,
+  .theo-links-right a:hover {
+    text-decoration: underline;
+  }
+
+  .theo-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-weight: 500;
+  }
+
+  .theo-contact div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .theo-contact svg {
+    width: 16px;
+    height: 16px;
+    fill: #624f33;
+  }
+
+  .theo-social-icons {
+    display: flex;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .theo-social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #b1985e;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    color: #b1985e;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .theo-social-icons a:hover {
+    background-color: #b1985e;
+    color: white;
+  }
+
+  .theo-signup {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .theo-signup label {
+    font-weight: 500;
+  }
+
+  .theo-signup-form {
+    display: flex;
+    gap: 8px;
+  }
+
+  .theo-signup-form input[type="email"] {
+    padding: 6px 12px;
+    border: 1px solid #b1985e;
+    border-radius: 2px;
+    font-size: 13px;
+    flex-grow: 1;
+  }
+
+  .theo-signup-form button {
+    border: 1px solid #b1985e;
+    background: transparent;
+    color: #b1985e;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .theo-signup-form button:hover {
+    background-color: #b1985e;
+    color: white;
+  }
+
+  .theo-stores {
+    font-size: 12px;
+    color: #4d4d4d;
+    margin-top: 12px;
+    line-height: 1.4;
+    max-width: 400px;
+  }
+
+  .theo-stores a {
+    color: #624f33;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .theo-stores a:hover {
+    text-decoration: underline;
+  }
+
+  .theo-about-link {
+    margin-top: 40px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #030606;
+  }
+  .theo-about-arrow {
+    border: solid #030606;
+    border-width: 0 2px 2px 0;
+    display: inline-block;
+    padding: 4px;
+    transform: rotate(135deg);
+    -webkit-transform: rotate(135deg);
+  }
+
+  @media (max-width: 900px) {
+    .theo-footer {
+      flex-direction: column;
+      gap: 30px;
+    }
+    .theo-column {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .theo-stores {
+      max-width: 100%;
+    }
+  }
+</style>
+</head>
+<title>Login Popup Button</title>
+  <style>
+
+
+
+    .like{
+      background-color: #f0f7ef;
+      margin-top: 20px;
+      margin-top: 20px;
+    }
+    h5 {
+      margin-top: 10px;
+    margin-top: 50px;
+      font-weight: 600;
+      font-size: 2rem;
+      margin-bottom: 6px;
+      color: #b28f4a;
+      text-align: center;
+      
+    }
+
+    .decorative-diamonds {
+      margin: 0 auto 16px;
+      width: 90px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .diamond {
+      width: 12px;
+      height: 12px;
+      background-color: #aacbd4;
+      transform: rotate(45deg);
+      border-radius: 2px;
+    }
+
+    p.description {
+      color: #1c1c1c;
+      max-width: 480px;
+      margin: 0 auto 30px;
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    button#orderBtn {
+      background-color: #e3a67e;
+      border: 1.5px solid #997d38;
+      padding: 12px 30px;
+      border-radius: 25px;
+      color: #997d38;
+      font-weight: 600;
+      font-size: 1rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      user-select: none;
+      align-items: center;
+      display: block;
+      margin: 0 auto;
+}
+
+
+    button#orderBtn:hover,
+    button#orderBtn:focus {
+      background-color: transparent;
+      color: #e3a67e;
+      outline: none;
+      align-self: center;
+    }
+
+    /* Modal styles */
+    .modal {
+      display: none; /* Hidden by default */
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.4);
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .modal-content {
+      background-color: #fffbea;
+      margin: 120px auto;
+      padding: 30px 25px 35px;
+      border-radius: 12px;
+      max-width: 380px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      position: relative;
+      animation: slideDown 0.3s ease forwards;
+      align-items: center;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-content h3 {
+      margin-top: 0;
+      color: #b28f4a;
+      font-weight: 600;
+      margin-bottom: 18px;
+      font-size: 1.5rem;
+      align-items: center;
+    }
+
+    .close-btn {
+      position: center;
+      top: 14px;
+      right: 18px;
+      font-size: 24px;
+      color: #997d38;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      user-select: none;
+      transition: color 0.2s ease;
+      align-items: center;
+    }
+    .close-btn:hover {
+      color: #b28f4a;
+    }
+
+    form.login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    form.login-form label {
+      font-weight: 600;
+      color: #6e5734;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    form.login-form input[type="email"],
+    form.login-form input[type="password"] {
+      padding: 10px 12px;
+      border: 1.5px solid #997d38;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.3s ease;
+    }
+
+    form.login-form input[type="email"]:focus,
+    form.login-form input[type="password"]:focus {
+      border-color: #e3a67e;
+      outline: none;
+    }
+
+    form.login-form button[type="submit"] {
+      background-color: #e3a67e;
+      border: 1.5px solid #997d38;
+      padding: 12px 25px;
+      border-radius: 25px;
+      color: #997d38;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      text-transform: uppercase;
+      margin-top: 10px;
+      user-select: none;
+    }
+
+    form.login-form button[type="submit"]:hover,
+    form.login-form button[type="submit"]:focus {
+      background-color: transparent;
+      color: #e3a67e;
+      outline: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 440px) {
+      .modal-content {
+        margin: 60px 10px;
+        padding: 25px 18px 30px;
+        max-width: 90vw;
+      }
+    }
+  </style>
+</head>
+<body>
+<section class ="like">
+  <h5>Like Our Products?</h5>
+  <div class="decorative-diamonds" aria-hidden="true">
+    <div class="diamond"></div>
+    <div class="diamond"></div>
+    <div class="diamond"></div>
+    <div class="diamond"></div>
+  </div>
+  <p class="description">
+    Treat yourself to your favourite Theobroma products or surprise your loved ones with an edible gift.
+  </p>
+
+  <!-- Order Button -->
+  <button id="orderBtn" aria-haspopup="dialog" aria-controls="loginModal">Order Online</button>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <div class="modal-content">
+      <button class="close-btn" aria-label="Close login form">&times;</button>
+      <h3 id="modalTitle">Login to Order</h3>
+      <form class="login-form" onsubmit="event.preventDefault(); alert('Login submitted');">
+        <label for="email">Email address</label>
+        <input id="email" type="email" name="email" placeholder="your.email@example.com" required />
+        
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" placeholder="********" required />
+        
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const orderBtn = document.getElementById('orderBtn');
+    const modal = document.getElementById('loginModal');
+    const closeBtn = modal.querySelector('.close-btn');
+
+    // Show modal
+    orderBtn.addEventListener('click', () => {
+      modal.style.display = 'block';
+      modal.focus();
+      document.body.style.overflow = 'hidden'; // prevent background scroll
+    });
+
+    // Close modal function
+    function closeModal() {
+      modal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+      orderBtn.focus();
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+
+    // Close modal on outside click
+    window.addEventListener('click', e => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    // Close modal on Escape key
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.style.display === 'block') {
+        closeModal();
+      }
+    });
+  </script>
+
+
+<div class="theobroma-footer-wrapper">
+  <footer class="theo-footer" role="contentinfo" aria-label="Theobroma footer navigation">
+    
+    <div class="theo-column">
+      <div class="theo-logo-box" aria-label="Theobroma logo">
+        <img src="https://i.imgur.com/X72UTKI.png" alt="Theobroma Logo" />
+        <div class="theo-logo-text">PATISSERIE • BAKERY • CHOCOLATERIE • CAFÉ</div>
+      </div>
+    </div>
+    
+    <nav class="theo-column theo-links-left" aria-label="Theobroma About and Products">
+      <a href="#">OUR STORY</a>
+      <a href="#">OUR PRODUCTS</a>
+      <a href="#">SPECIALITY CAKES</a>
+      <a href="#">BLOGS</a>
+      <a href="#">CSR</a>
+      <a href="#">HTML SITEMAP</a>
+    </nav>
+    
+    <nav class="theo-column theo-links-right" aria-label="Theobroma Policies and Info">
+      <a href="#">PRIVACY POLICY</a>
+      <a href="#">COOKIE POLICY</a>
+      <a href="#">REFUND POLICY</a>
+      <a href="#">FAQs</a>
+      <a href="#">NUTRITIONAL INFO</a>
+      <a href="#">CORPORATE GIFTING</a>
+    </nav>
+    
+    <div class="theo-column theo-contact" aria-label="Contact information and social media">
+      <div>
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.73 19.73 0 0 1 3 5.18 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72 12.28 12.28 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L9.1 10.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.28 12.28 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+        <span>+91 8182-881881</span>
+      </div>
+      <div>
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M4 4h16v16H4z" fill="#fff"></path>
+          <path d="M22 6.5a2.5 2.5 0 0 0-2.5-2.5H4.5A2.5 2.5 0 0 0 2 6.5v11A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-11z" stroke="currentColor" stroke-width="2"></path>
+          <path d="M22 6.5L12 13 2 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>contact@theobroma.in</span>
+      </div>
+
+      <div class="theo-social-icons" role="list">
+        <a href="#" aria-label="YouTube" role="listitem" target="_blank" rel="noopener noreferrer" title="YouTube">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8.051 1.999h-.002C3.645 1.999 0 2.664 0 8.002c0 5.35 3.645 6.002 8.049 6.002 4.414 0 7.951-.652 7.951-6.002 0-5.36-3.537-6.002-7.949-6.002zm2.05 7.231-3.952 2.27V6.46l3.952 2.27z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Instagram" role="listitem" target="_blank" rel="noopener noreferrer" title="Instagram">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.75 2A5.75 5.75 0 0 0 2 7.75v8.5A5.75 5.75 0 0 0 7.75 22h8.5A5.75 5.75 0 0 0 22 16.25v-8.5A5.75 5.75 0 0 0 16.25 2h-8.5zm0 2h8.5a3.75 3.75 0 0 1 3.75 3.75v8.5a3.75 3.75 0 0 1-3.75 3.75h-8.5a3.75 3.75 0 0 1-3.75-3.75v-8.5A3.75 3.75 0 0 1 7.75 4zm4.25 1.5a4.75 4.75 0 1 0 0 9.5 4.75 4.75 0 0 0 0-9.5zm0 2a2.75 2.75 0 1 1 0 5.5 2.75 2.75 0 0 1 0-5.5zm4.25-.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Facebook" role="listitem" target="_blank" rel="noopener noreferrer" title="Facebook">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M12.5 2H9.821c-.259 0-.54.168-.54.516v1.429h2.22l-.292 2.222H9.28v5.042H6.892v-5.04H5V5.945h1.89v-1.14c0-1.863 1.147-2.76 2.83-2.76h1.78v2.006z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="theo-column theo-signup" aria-label="Subscribe and store locations">
+      <label for="theo-email-input">Sign up for updates</label>
+      <form class="theo-signup-form" action="#" method="post" onsubmit="return false;">
+        <input id="theo-email-input" type="email" name="email" placeholder="Enter your email..." aria-label="Enter your email for updates" required />
+        <button type="submit">SIGN UP</button>
+      </form>
+      
+      <div class="theo-stores" aria-label="Store locations">
+        <span><strong>OUR STORES - </strong></span>
+        <span>
+          Agra | <a href="#">Ahmedabad</a> | Ambala | Anand | Bengaluru | Bhopal | Chandigarh-Mohali | Chennai | Coimbatore | Dehradun | Delhi | Faridabad | Ghaziabad | Gurgaon | Goa | Hyderabad | Indore | Jaipur | Jalandhar | <a href="#">Kanpur</a> | Karnal | Lucknow | Ludhiana | Meerut | Mumbai | Mysore | Nagpur | Nashik | Navi Mumbai | Noida | Patiala | Prayagraj | Pune | Raipur | Rajkot | Rohtak | Surat | Thane | Vadodara | Varanasi | Vijaywada
+        </span>
+      </div>
+    </div>
+
+  </footer>
+
+  <div class="theo-about-link" tabindex="0" role="link" aria-label="About Theobroma Patisserie">
+    <span class="theo-about-arrow"></span> About Theobroma Patisserie
+  </div>
+</div>
+
+
+</body>
+</html>
+

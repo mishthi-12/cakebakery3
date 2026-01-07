@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us - Theobroma</title>
+  <style>
+    /* Basic Reset & Body */
+    body {
+      background-color: #f0f5e9; /* very light greenish */
+      font-family: Arial, sans-serif;
+      margin: 0;
+      color: #a67c27; /* golden brown */
+      font-size: 14px;
+    }
+
+    /* Navbar */
+    header {
+      background-color: #f1c3b0; /* light peach */
+      border-bottom: 1px solid #c3a76e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 40px;
+      box-sizing: border-box;
+      height: 80px;
+    }
+
+    .logo {
+      font-family: 'Brush Script MT', cursive, Arial, sans-serif;
+      font-size: 28px;
+      color: white;
+      letter-spacing: 1.5px;
+      text-shadow:
+        1px 1px 0 #b6836a,
+        2px 2px 0 #c7b28a;
+      user-select: none;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-weight: 600;
+      font-size: 12px;
+      color: #a67c27;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #a67c27;
+      transition: color 0.3s ease;
+      padding: 4px 6px;
+      border-radius: 3px;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      color: #7f5c20;
+      outline: none;
+    }
+
+    nav form {
+      display: flex;
+      align-items: center;
+      border: 1px solid #c3a76e;
+      border-radius: 20px;
+      padding: 2px 10px;
+      background-color: #f1c3b0;
+    }
+
+    nav input[type="search"] {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 11px;
+      color: #a67c27;
+      width: 75px;
+      font-weight: 600;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      font-size: 14px;
+      color: #a67c27;
+      user-select: none;
+    }
+    nav button:hover,
+    nav button:focus {
+      color: #7f5c20;
+      outline: none;
+    }
+
+    nav a.order-online {
+      background-color: #f1c3b0;
+      border: 1px solid #c3a76e;
+      border-radius: 20px;
+      padding: 5px 18px;
+      color: #a67c27;
+      font-weight: 700;
+      font-size: 11px;
+      cursor: pointer;
+      user-select: none;
+    }
+    nav a.order-online:hover,
+    nav a.order-online:focus {
+      background-color: #deb48e;
+      color: #7f5c20;
+      outline: none;
+    }
+
+    /* Main wrapper */
+    main {
+      display: flex;
+      justify-content: center;
+      padding: 50px 20px;
+      box-sizing: border-box;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .contact-us {
+      width: 100%;
+      display: flex;
+      gap: 60px;
+      box-sizing: border-box;
+    }
+
+    /* Left form */
+    .form-section {
+      flex: 1;
+      max-width: 480px;
+      color: #a67c27;
+    }
+
+    .form-section h2 {
+      font-weight: 700;
+      font-size: 22px;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .form-section .divider {
+      font-size: 28px;
+      color: #90bbc8;
+      text-align: center;
+      margin-bottom: 16px;
+      user-select: none;
+      letter-spacing: 3px;
+    }
+
+    .form-section p.description {
+      font-size: 13px;
+      color: black;
+      text-align: center;
+      margin-bottom: 28px;
+      font-weight: normal;
+    }
+
+    .form-group {
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group label {
+      width: 120px;
+      padding-left: 4px;
+      box-sizing: border-box;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="tel"],
+    .form-group input[type="date"] {
+      flex-grow: 1;
+      padding: 6px 10px;
+      font-size: 14px;
+      font-weight: normal;
+      border: 1px solid #aaa;
+      border-radius: 2px;
+      box-sizing: border-box;
+      color: #333;
+    }
+
+    .form-group input::placeholder {
+      font-size: 12px;
+      font-style: italic;
+      color: #a0a0a0;
+    }
+
+    .required {
+      color: red;
+      margin-left: 3px;
+    }
+
+    /* Buttons */
+    .form-footer {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 26px;
+    }
+
+    button {
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      padding: 5px 35px;
+      border: none;
+      user-select: none;
+      letter-spacing: 1px;
+    }
+
+    button.btn-submit {
+      background-color: #f1c3b0;
+      color: #a67c27;
+      border: 1.5px solid #c3a76e;
+      transition: background-color 0.3s ease;
+    }
+    button.btn-submit:hover,
+    button.btn-submit:focus {
+      background-color: #deb48e;
+      color: #7f5c20;
+      outline: none;
+    }
+
+    button.btn-reset {
+      background-color: white;
+      color: #999;
+      border: 1.5px solid #ccc;
+      transition: background-color 0.3s ease;
+    }
+    button.btn-reset:hover,
+    button.btn-reset:focus {
+      background-color: #eee;
+      outline: none;
+    }
+
+    /* Right info */
+    .info-section {
+      flex: 1;
+      max-width: 440px;
+      border-left: 1px solid #c3a76e;
+      padding-left: 44px;
+      font-size: 13px;
+      color: #a67c27;
+      line-height: 1.4;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    .info-section img {
+      display: block;
+      margin-bottom: 18px;
+      width: 100px;
+      height: auto;
+    }
+
+    .info-section strong {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+
+    .info-section p {
+      margin-top: 0;
+      margin-bottom: 12px;
+      white-space: pre-line;
+      color: #5a4a17;
+    }
+
+    .contact-details {
+      margin-top: 20px;
+      color: #533f0b;
+    }
+
+    .contact-details span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      main {
+        flex-direction: column;
+        padding: 20px;
+      }
+
+      .contact-us {
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .info-section {
+        border-left: none;
+        padding-left: 0;
+        text-align: center;
+      }
+
+      .form-group {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .form-group label {
+        width: auto;
+        margin-bottom: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Sweet Crumbs</div>
+    <nav>
+      <a href="cake.html">Home</a>
+      <a href="#">ABOUT US</a>
+      <a href="app.html">PRODUCTS</a>
+      <a href="findus.html">FIND US</a>
+      <a href="contact.html">CONTACT</a>
+      <form role="search" aria-label="Site Search">
+        <input type="search" placeholder="SEARCH" aria-label="Search" />
+        <button type="submit" aria-label="Submit Search">🔍</button>
+      </form>
+      <a href="app.html" class="order-online">ORDER ONLINE</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="contact-us">
+      <div class="form-section">
+        <h2>Contact Us</h2>
+        <div class="divider">❖❖❖❖</div>
+        <p class="description">
+          We would love to hear from you. Share your thoughts and queries with
+          us!
+        </p>
+
+        <form>
+          <div class="form-group">
+            <label for="first-name">First Name</label>
+            <input type="text" id="first-name" name="first-name" />
+          </div>
+
+          <div class="form-group">
+            <label for="last-name"
+              >Last Name <span class="required">*</span></label
+            >
+            <input type="text" id="last-name" name="last-name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="mobile"
+              >Mobile <span class="required">*</span></label
+            >
+            <input type="tel" id="mobile" name="mobile" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email"
+              >Email <span class="required">*</span></label
+            >
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="requirement-date">Requirement Date</label>
+            <input
+              type="date"
+              id="requirement-date"
+              name="requirement-date"
+              placeholder="DD/MM/YYYY"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="city"
+              >City <span class="required">*</span></label
+            >
+            <input type="text" id="city" name="city" required />
+          </div>
+
+          <div class="form-group">
+            <label for="zip-code"
+              >Zip Code <span class="required">*</span></label
+            >
+            <input type="text" id="zip-code" name="zip-code" required />
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="btn-submit">SUBMIT</button>
+            <button type="reset" class="btn-reset">RESET</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="info-section">
+        <img src="" alt="Postcard Image" />
+        <p>
+          <strong>Theobroma Foods Private Limited</strong> Registered Address:
+          <br />
+          32/33 A, Deonar Village Road, Opp. <br />
+          Metal Box Company, Govandi East, <br />
+          Mumbai-400088, <br />
+          Maharashtra, India
+        </p>
+
+        <p>
+          <strong>Grievance & Nodal Officer:</strong> <br />
+          Ms. Simantini Budukh, <br />
+          General Counsel & Company Secretary
+        </p>
+
+        <div class="contact-details">
+          <strong>Contact Details:</strong>
+          <span>📞 +91 8182-881881</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <style>
+  /* Scoped styles inside .theobroma-footer-wrapper */
+  .theobroma-footer-wrapper {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #030606;
+    background-color: #9cc9be;
+
+  }
+
+  .theo-footer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+
+  .theo-column {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .theo-logo-box {
+    max-width: 140px;
+    margin-bottom: 20px;
+  }
+  
+  .theo-logo-box img {
+    width: 100%;
+    border: 1px solid #c1ae8a;
+  }
+  
+  .theo-logo-text {
+    font-size: 10px;
+    color: #a99470;
+    letter-spacing: 1.5px;
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  .theo-links-left,
+  .theo-links-right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .theo-links-left a,
+  .theo-links-right a {
+    color: #030606;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .theo-links-left a:hover,
+  .theo-links-right a:hover {
+    text-decoration: underline;
+  }
+
+  .theo-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-weight: 500;
+  }
+
+  .theo-contact div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .theo-contact svg {
+    width: 16px;
+    height: 16px;
+    fill: #624f33;
+  }
+
+  .theo-social-icons {
+    display: flex;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .theo-social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #b1985e;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    color: #b1985e;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .theo-social-icons a:hover {
+    background-color: #b1985e;
+    color: white;
+  }
+
+  .theo-signup {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .theo-signup label {
+    font-weight: 500;
+  }
+
+  .theo-signup-form {
+    display: flex;
+    gap: 8px;
+  }
+
+  .theo-signup-form input[type="email"] {
+    padding: 6px 12px;
+    border: 1px solid #b1985e;
+    border-radius: 2px;
+    font-size: 13px;
+    flex-grow: 1;
+  }
+
+  .theo-signup-form button {
+    border: 1px solid #b1985e;
+    background: transparent;
+    color: #b1985e;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .theo-signup-form button:hover {
+    background-color: #b1985e;
+    color: white;
+  }
+
+  .theo-stores {
+    font-size: 12px;
+    color: #4d4d4d;
+    margin-top: 12px;
+    line-height: 1.4;
+    max-width: 400px;
+  }
+
+  .theo-stores a {
+    color: #624f33;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .theo-stores a:hover {
+    text-decoration: underline;
+  }
+
+  .theo-about-link {
+    margin-top: 40px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #030606;
+  }
+  .theo-about-arrow {
+    border: solid #030606;
+    border-width: 0 2px 2px 0;
+    display: inline-block;
+    padding: 4px;
+    transform: rotate(135deg);
+    -webkit-transform: rotate(135deg);
+  }
+
+  @media (max-width: 900px) {
+    .theo-footer {
+      flex-direction: column;
+      gap: 30px;
+    }
+    .theo-column {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .theo-stores {
+      max-width: 100%;
+    }
+  }
+</style>
+</section>
+<div class="theobroma-footer-wrapper">
+  <footer class="theo-footer" role="contentinfo" aria-label="Theobroma footer navigation">
+    
+    <div class="theo-column">
+      <div class="theo-logo-box" aria-label="Theobroma logo">
+        <img src="https://i.imgur.com/X72UTKI.png" alt="Theobroma Logo" />
+        <div class="theo-logo-text">PATISSERIE • BAKERY • CHOCOLATERIE • CAFÉ</div>
+      </div>
+    </div>
+    
+    <nav class="theo-column theo-links-left" aria-label="Theobroma About and Products">
+      <a href="#">OUR STORY</a>
+      <a href="#">OUR PRODUCTS</a>
+      <a href="#">SPECIALITY CAKES</a>
+      <a href="#">BLOGS</a>
+      <a href="#">CSR</a>
+      <a href="#">HTML SITEMAP</a>
+    </nav>
+    
+    <nav class="theo-column theo-links-right" aria-label="Theobroma Policies and Info">
+      <a href="#">PRIVACY POLICY</a>
+      <a href="#">COOKIE POLICY</a>
+      <a href="#">REFUND POLICY</a>
+      <a href="#">FAQs</a>
+      <a href="#">NUTRITIONAL INFO</a>
+      <a href="#">CORPORATE GIFTING</a>
+    </nav>
+    
+    <div class="theo-column theo-contact" aria-label="Contact information and social media">
+      <div>
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.73 19.73 0 0 1 3 5.18 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72 12.28 12.28 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L9.1 10.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.28 12.28 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+        <span>+91 8182-881881</span>
+      </div>
+      <div>
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M4 4h16v16H4z" fill="#fff"></path>
+          <path d="M22 6.5a2.5 2.5 0 0 0-2.5-2.5H4.5A2.5 2.5 0 0 0 2 6.5v11A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-11z" stroke="currentColor" stroke-width="2"></path>
+          <path d="M22 6.5L12 13 2 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>contact@theobroma.in</span>
+      </div>
+
+      <div class="theo-social-icons" role="list">
+        <a href="#" aria-label="YouTube" role="listitem" target="_blank" rel="noopener noreferrer" title="YouTube">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8.051 1.999h-.002C3.645 1.999 0 2.664 0 8.002c0 5.35 3.645 6.002 8.049 6.002 4.414 0 7.951-.652 7.951-6.002 0-5.36-3.537-6.002-7.949-6.002zm2.05 7.231-3.952 2.27V6.46l3.952 2.27z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Instagram" role="listitem" target="_blank" rel="noopener noreferrer" title="Instagram">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.75 2A5.75 5.75 0 0 0 2 7.75v8.5A5.75 5.75 0 0 0 7.75 22h8.5A5.75 5.75 0 0 0 22 16.25v-8.5A5.75 5.75 0 0 0 16.25 2h-8.5zm0 2h8.5a3.75 3.75 0 0 1 3.75 3.75v8.5a3.75 3.75 0 0 1-3.75 3.75h-8.5a3.75 3.75 0 0 1-3.75-3.75v-8.5A3.75 3.75 0 0 1 7.75 4zm4.25 1.5a4.75 4.75 0 1 0 0 9.5 4.75 4.75 0 0 0 0-9.5zm0 2a2.75 2.75 0 1 1 0 5.5 2.75 2.75 0 0 1 0-5.5zm4.25-.75a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Facebook" role="listitem" target="_blank" rel="noopener noreferrer" title="Facebook">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M12.5 2H9.821c-.259 0-.54.168-.54.516v1.429h2.22l-.292 2.222H9.28v5.042H6.892v-5.04H5V5.945h1.89v-1.14c0-1.863 1.147-2.76 2.83-2.76h1.78v2.006z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="theo-column theo-signup" aria-label="Subscribe and store locations">
+      <label for="theo-email-input">Sign up for updates</label>
+      <form class="theo-signup-form" action="#" method="post" onsubmit="return false;">
+        <input id="theo-email-input" type="email" name="email" placeholder="Enter your email..." aria-label="Enter your email for updates" required />
+        <button type="submit">SIGN UP</button>
+      </form>
+      
+      <div class="theo-stores" aria-label="Store locations">
+        <span><strong>OUR STORES - </strong></span>
+        <span>
+          Agra | <a href="#">Ahmedabad</a> | Ambala | Anand | Bengaluru | Bhopal | Chandigarh-Mohali | Chennai | Coimbatore | Dehradun | Delhi | Faridabad | Ghaziabad | Gurgaon | Goa | Hyderabad | Indore | Jaipur | Jalandhar | <a href="#">Kanpur</a> | Karnal | Lucknow | Ludhiana | Meerut | Mumbai | Mysore | Nagpur | Nashik | Navi Mumbai | Noida | Patiala | Prayagraj | Pune | Raipur | Rajkot | Rohtak | Surat | Thane | Vadodara | Varanasi | Vijaywada
+        </span>
+      </div>
+    </div>
+
+  </footer>
+
+  <div class="theo-about-link" tabindex="0" role="link" aria-label="About Theobroma Patisserie">
+    <span class="theo-about-arrow"></span> About Theobroma Patisserie
+  </div>
+</div>
+
+</body>
+</html>

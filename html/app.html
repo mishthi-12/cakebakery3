@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Grid</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fdfdfd; /* Light cream */
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .hero {
+            text-align: center;
+            padding: 10px 10px;
+            background-color: #ca8cbb;
+            margin-bottom: 20px;
+        }
+        .hero-title {
+            font-size: 48px;
+            font-weight: 600;
+            color: #0c0738;
+            margin-bottom: 40px;
+        }
+        .hero-description {
+            font-size: 18px;
+            font-weight: 200;
+            color: #060566;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        .hero-image {
+            width: 200px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .product-card {
+            background-color: #996c88;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(3, 3, 3, 0.918);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            padding: 20px;
+        }
+        .product-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.89);
+        }
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #030007e1;
+        }
+        .product-description {
+            font-size: 14px;
+            font-weight: 300;
+            margin-bottom: 15px;
+            color: #0d0144d8;
+        }
+        .product-price {
+            font-size: 16px;
+            font-weight: 400;
+            color: #080438e3;
+            margin-bottom: 15px;
+        }
+        .add-to-cart-btn {
+            background-color: #27012b;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .add-to-cart-btn:hover {
+            background-color: #e20373;
+        }
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 480px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: #f8f8f8;
+            /* Added padding-right to account for the cart panel so content doesn't jump */
+            padding-right: 0;
+            transition: padding-right 0.3s ease;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            width: 100%;
+            background: hsl(335, 45%, 60%);
+            color: white;
+            padding: 8px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 50px;
+            background: #fff;
+            border-bottom: 3px solid #e78dbe;
+        }
+
+        /* Logo */
+        .logo img {
+            width: 130px;
+        }
+
+        /* Search Box */
+        .search-box {
+            display: flex;
+            align-items: center;
+            width: 350px;
+            background: #fff;
+            border: 2px solid #d9afdf;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            outline: none;
+        }
+
+        .search-box button {
+            border: none;
+            background: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        /* Links */
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #9969a0;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        /* Icons */
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icons .icon {
+            position: relative;
+            color: #aea4af;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        .nav-icons .icon span {
+            background: #bea2bd;
+            color: rgba(7, 0, 0, 0.904);
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 50%;
+            position: absolute;
+            top: -8px;
+            right: -10px;
+        }
+
+        .signin {
+            color: #bf0ec5;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        /* Cart Overlay */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Cart Panel */
+        .cart-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100%;
+            background-color: #fff;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column; /* Added to manage space between header, items, and footer */
+        }
+        .cart-panel.active {
+            right: 0;
+        }
+        .cart-header {
+            background-color: #f4c2c2;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.5em;
+            color: #5a4a42;
+        }
+        .cart-items {
+            flex-grow: 1; /* Allows the items section to take up available space */
+            padding: 20px;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            justify-content: space-between; /* Adjusted to space out details and controls */
+        }
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+        .cart-item-details {
+            flex: 1;
+            margin-right: 10px;
+        }
+        .cart-item-name {
+            font-size: 1em;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .cart-item-price {
+            font-size: 0.9em;
+            color: #d4a574;
+        }
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            margin-left: 10px;
+        }
+        .quantity-btn {
+            background-color: #f4c2c2;
+            color: #5a4a42;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1em;
+            line-height: 25px; /* Center the text/icon */
+            text-align: center;
+            transition: background-color 0.3s ease;
+            padding: 0; /* Remove default padding */
+        }
+        .quantity-btn:hover {
+            background-color: #e8a8a8;
+        }
+        .quantity {
+            margin: 0 8px;
+            font-size: 1em;
+            font-weight: 600;
+        }
+        .cart-footer {
+            padding: 20px;
+            border-top: 3px solid #f4c2c2;
+            background-color: #fff8f8;
+            text-align: center;
+            box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+        }
+        .cart-total {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #5a4a42;
+            margin-bottom: 15px;
+        }
+        .cart-actions button {
+            padding: 10px 20px;
+            margin: 0 5px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        #close-cart-btn {
+            background-color: #d4a574;
+            color: white;
+        }
+        #close-cart-btn:hover {
+            opacity: 0.9;
+        }
+        #checkout-btn {
+            background-color: #5a4a42;
+            color: white;
+        }
+        #checkout-btn:hover {
+            opacity: 0.9;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 50px 20px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body> 
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            Your Cart
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <div class="empty-cart" id="emptyCartMessage">Your cart is empty.</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                Total: <span id="cartTotal">₹0.00</span>
+            </div>
+            <div class="cart-actions">
+                <button id="close-cart-btn">Close</button>
+                <button id="checkout-btn">Checkout</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="top-bar">
+        👜 Craving Something Sweet? Order Now & Make Every Day Special with Fantasy Bakery! 🍰
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <a href="#"><span style="font-size: 24px; font-weight: 600; color: #bf0ec5;">Fantasy Bakery</span></a>
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Search Products..." />
+            <button><i class="fa fa-search"></i></button>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="cake.html">Home</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="findus.html">Find Us</a></li>
+        </ul>
+
+        <div class="nav-icons">
+            <a href="contact.html" class="signin"><i class="fa fa-user"></i> Sign In / Register</a>
+            <a href="#" class="icon"><i class="fa fa-heart"></i><span>1</span></a>
+            <a href="#" class="icon cart-icon" id="openCartBtn"><i class="fa fa-shopping-cart"></i><span id="cart-count">0</span></a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1 class="hero-title">BROWNIES</h1>
+        <p class="hero-description">This is where it all began! Our home-style brownies are what made Theobroma the household name it is today. Best enjoyed with a scoop of ice cream and chocolate sauce or devoured as is.</p>
+    </section>
+
+    <div class="product-grid">
+        <div class="product-card" data-id="1" data-name="Chocolate Brownie" data-price="250" data-image="https://yobrownies.com/cdn/shop/products/WhatsAppImage2021-09-28at15.20.14.jpg?v=1671617009&width=1445">
+            <img src="https://yobrownies.com/cdn/shop/products/WhatsAppImage2021-09-28at15.20.14.jpg?v=1671617009&width=1445" alt="Chocolate Brownie" class="product-image">
+            <h3 class="product-name">Chocolate Brownie</h3>
+            <p class="product-description">Rich and fudgy chocolate delight.</p>
+            <p class="product-price">₹250</p>
+            <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+        <div class="product-card" data-id="2" data-name="Vanilla Cupcake" data-price="180" data-image="https://thescranline.com/wp-content/uploads/2025/02/VANILLA-CAKE-25-S-01.jpg">
+            <img src="https://thescranline.com/wp-content/uploads/2025/02/VANILLA-CAKE-25-S-01.jpg" alt="Vanilla Cupcake" class="product-image">
+            <h3 class="product-name">Vanilla Cupcake</h3>
+            <p class="product-description">Light and fluffy vanilla treat.</p>
+            <p class="product-price">₹180</p>
+            <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+        <div class="product-card" data-id="3" data-name="Strawberry Tart" data-price="320" data-image="https://www.jocooks.com/wp-content/uploads/2024/06/strawberry-cake-1-30a.jpg">
+            <img src="https://www.jocooks.com/wp-content/uploads/2024/06/strawberry-cake-1-30a.jpg" alt="Strawberry Tart" class="product-image">
+            <h3 class="product-name">Strawberry Tart</h3>
+            <p class="product-description">Fresh strawberries in a buttery crust.</p>
+            <p class="product-price">₹320</p>
+            <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+        <div class="product-card" data-id="4" data-name="Blueberry Muffin" data-price="200" data-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUzt_RD7uxGPxeR2sQVYnTKtQALj-IIMP5eA&s">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUzt_RD7uxGPxeR2sQVYnTKtQALj-IIMP5eA&s" alt="Blueberry Muffin" class="product-image">
+            <h3 class="product-name">Blueberry Muffin</h3>
+            <p class="product-description">Bursting with juicy blueberries.</p>
+            <p class="product-price">₹200</p>
+            <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+        <div class="product-card" data-id="5" data-name="Raspberry Cheesecake" data-price="400" data-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU5G-GScAnjWMni8_gkrTX-y-YIMdEWH0I2w&s">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU5G-GScAnjWMni8_gkrTX-y-YIMdEWH0I2w&s" alt="Raspberry Cheesecake" class="product-image">
+            <h3 class="product-name">Raspberry Cheesecake</h3>
+            <p class="product-description">Creamy cheesecake with raspberry swirl.</p>
+            <p class="product-price">₹400</p>
+            <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+        <div class="product-card" data-id="6" data-name="Red Velvet Cake" data-price="350" data-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStX_ebPIn8pSj9qrWmfmqibl56pkIYR4u2Uw&s">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStX_ebPIn8pSj9qrWmfmqibl56pkIYR4u2Uw&s" alt="Red Velvet Cake" class="product-image">
+            <h3 class="product-name">Red Velvet Cake</h3>
+            <p class="product-description">Moist and velvety chocolate cake.</p>
+            <p class="product-price">₹350</p>
+            <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+        <div class="product-card" data-id="7" data-name="Lemon Tart" data-price="280" data-image="https://thecafesucrefarine.com/wp-content/uploads/2022/04/French-Lemon-Tart-6.jpg">
+            <img src="https://thecafesucrefarine.com/wp-content/uploads/2022/04/French-Lemon-Tart-6.jpg" alt="Lemon Tart" class="product-image">
+            <h3 class="product-name">Lemon Tart</h3>
+            <p class="product-description">Tangy lemon filling in a crisp shell.</p>
+            <p class="product-price">₹280</p>
+            <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+        <div class="product-card" data-id="8" data-name="Chocolate Chip Cookie" data-price="150" data-image="https://www.kabhi-b.com/cdn/shop/files/chocolate_chips_cake_1_1.jpg?v=1727351502">
+            <img src="https://www.kabhi-b.com/cdn/shop/files/chocolate_chips_cake_1_1.jpg?v=1727351502" alt="Chocolate Chip Cookie" class="product-image">
+            <h3 class="product-name">Chocolate Chip Cookie</h3>
+            <p class="product-description">Chewy cookies with chocolate chips.</p>
+            <p class="product-price">₹150</p>
+            <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+        <div class="product-card" data-id="9" data-name="Pistachio Macaron" data-price="220" data-image="https://images.getrecipekit.com/20250430101450-pistachio-20macaron-20recipe-20uk.png?aspect_ratio=4:3&quality=90&">
+            <img src="https://images.getrecipekit.com/20250430101450-pistachio-20macaron-20recipe-20uk.png?aspect_ratio=4:3&quality=90&" alt="Pistachio Macaron" class="product-image">
+            <h3 class="product-name">Pistachio Macaron</h3>
+            <p class="product-description">Delicate macarons with pistachio filling.</p>
+            <p class="product-price">₹220</p>
+            <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+       <div class="product-card" data-id="10" data-name="Blueberry Pie" data-price="300" data-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2M0p68MuFu3KDTNj927sPclHiHA7u4E3w0A&s">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2M0p68MuFu3KDTNj927sPclHiHA7u4E3w0A&s" alt="Blueberry Pie" class="product-image">
+            <h3 class="product-name">Blueberry Pie</h3>
+            <p class="product-description">Homemade pie with fresh blueberries.</p>
+            <p class="product-price">₹300</p>
+            <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+        <div class="product-card" data-id="11" data-name="Black Forest Cake" data-price="190" data-image="https://www.fnp.com/images/pr/l/v20250612185111/black-forest-cake_1.jpg">
+            <img src="https://www.fnp.com/images/pr/l/v20250612185111/black-forest-cake_1.jpg" alt="Black Forest Cake" class="product-image">
+            <h3 class="product-name">Black Forest Cake</h3>
+            <p class="product-description">Soft rolls with cinnamon and icing.</p>
+            <p class="product-price">₹190</p>
+            <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+        <div class="product-card" data-id="12" data-name="Pineapple Pastry" data-price="240" data-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyFw4kEshclzePUncEI-E4kII2yffUFESFtA&s">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyFw4kEshclzePUncEI-E4kII2yffUFESFtA&s" alt="Pineapple Pastry" class="product-image">
+            <h3 class="product-name">Pineapple Pastry</h3>
+            <p class="product-description">Flaky pastry filled with cherry compote.</p>
+            <p class="product-price">₹240</p>
+            <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+        <div class="product-card" data-id="13" data-name="Pineapple Cake" data-price="350" data-image="https://www.warmoven.in/cdn/shop/files/pineapple_cake.jpg?v=1749827295&width=1080">
+            <img src="https://www.warmoven.in/cdn/shop/files/pineapple_cake.jpg?v=1749827295&width=1080" alt=" Pineapple Cake" class="product-image">
+            <h3 class="product-name">Pineapple Cake</h3>
+            <p class="product-description">Sweet, tropical delight the perfect pineapple cake treat</p>
+            <p class="product-price">₹350</p>
+            <button class="add-to-cart-btn">Add to Cart</button>
+            </div>
+        <div class="product-card" data-id="14" data-name="Chocoholic Pastry" data-price="280" data-image="https://cdn.uengage.io/uploads/7175/image-612645-1756798001.jpeg">
+            <img src="https://cdn.uengage.io/uploads/7175/image-612645-1756798001.jpeg"alt="Chocoholic Pastry" class="product-image">
+            <h3 class="product-name">Chocoholic Pastry</h3>
+            <p class="product-description">Rich, decadent, and made for every true chocoholic!</p>
+            <p class="product-price">₹280</p>
+            <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+        <div class="product-card" data-id="15" data-name="Baked Wada Pao" data-price="150" data-image="https://theobroma.in/cdn/shop/files/BakedVadaPav-Square_grande.jpg?v=1711611145">
+            <img src="https://theobroma.in/cdn/shop/files/BakedVadaPav-Square_grande.jpg?v=1711611145" alt="Baked Wada Pao" class="product-image">
+            <h3 class="product-name">Baked Wada Pao</h3>
+            <p class="product-description">A crispy twist on the classic the baked Wada Pao delight!</p>
+            <p class="product-price">₹150</p>
+            <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+        <div class="product-card" data-id="16" data-name="Blueberry Cheesecake Cup" data-price="220" data-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfE9SFdSUgowG6wgn3ZeKs_OBgbdRBEJbHOA&s">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfE9SFdSUgowG6wgn3ZeKs_OBgbdRBEJbHOA&s" alt="Blueberry Cheesecake Cup" class="product-image">
+            <h3 class="product-name">Blueberry Cheesecake Cup</h3>
+            <p class="product-description">Creamy,dreamy bliss in every Blueberry Cheesecake Cup</p>
+            <p class="product-price">₹220</p>
+            <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+    </div>
+    <script>
+        // --- Cart State and DOM Elements ---
+        let cart = JSON.parse(localStorage.getItem('bakeryCart')) || [];
+
+        const cartOverlay = document.getElementById('cartOverlay');
+        const cartPanel = document.getElementById('cartPanel');
+        const openCartBtn = document.getElementById('openCartBtn');
+        const closeCartBtn = document.getElementById('close-cart-btn');
+        const cartItemsContainer = document.getElementById('cartItemsContainer');
+        const cartCountSpan = document.getElementById('cart-count');
+        const cartTotalSpan = document.getElementById('cartTotal');
+        const emptyCartMessage = document.getElementById('emptyCartMessage');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+
+        // --- Utility Functions ---
+        function saveCart() {
+            localStorage.setItem('bakeryCart', JSON.stringify(cart));
+        }
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountSpan.textContent = totalItems;
+        }
+
+        function calculateCartTotal() {
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            // Format to Indian Rupees (₹) with 2 decimal places
+            cartTotalSpan.textContent = `₹${total.toFixed(2)}`;
+        }
+
+        // --- Cart Display Functions ---
+        function renderCart() {
+            cartItemsContainer.innerHTML = '';
+
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+            } else {
+                emptyCartMessage.style.display = 'none';
+                cart.forEach(item => {
+                    const itemElement = document.createElement('div');
+                    itemElement.classList.add('cart-item');
+                    
+                    const itemTotal = (item.price * item.quantity).toFixed(2);
+                    
+                    itemElement.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">₹${itemTotal} (${item.quantity} x ₹${item.price.toFixed(2)})</div>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn decrease-quantity" data-id="${item.id}">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn increase-quantity" data-id="${item.id}">+</button>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(itemElement);
+                });
+            }
+
+            calculateCartTotal();
+            updateCartCount();
+            
+            // Re-attach event listeners for quantity controls after rendering
+            document.querySelectorAll('.increase-quantity').forEach(btn => {
+                btn.addEventListener('click', handleQuantityChange);
+            });
+            document.querySelectorAll('.decrease-quantity').forEach(btn => {
+                btn.addEventListener('click', handleQuantityChange);
+            });
+        }
+
+        function toggleCart(show) {
+            if (show) {
+                cartOverlay.classList.add('active');
+                cartPanel.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent scrolling the body
+                renderCart();
+            } else {
+                cartOverlay.classList.remove('active');
+                cartPanel.classList.remove('active');
+                document.body.style.overflow = ''; // Restore body scrolling
+            }
+        }
+
+        // --- Cart Logic Functions ---
+        function addToCart(product) {
+            const existingItem = cart.find(item => item.id === product.id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            saveCart();
+            updateCartCount();
+            toggleCart(true); // Open cart automatically when an item is added
+        }
+
+        function changeQuantity(productId, change) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+
+            if (itemIndex > -1) {
+                cart[itemIndex].quantity += change;
+
+                if (cart[itemIndex].quantity <= 0) {
+                    // Remove item if quantity drops to 0 or less
+                    cart.splice(itemIndex, 1);
+                }
+                
+                saveCart();
+                renderCart(); // Re-render cart to show changes
+            }
+        }
+
+        // --- Event Handlers ---
+
+        function handleAddToCart(event) {
+            const card = event.target.closest('.product-card');
+            const product = {
+                id: card.dataset.id,
+                name: card.dataset.name,
+                // Parse price to number, assuming prices are stored as integers/floats in data-price
+                price: parseFloat(card.dataset.price),
+                image: card.dataset.image
+            };
+            addToCart(product);
+        }
+
+        function handleQuantityChange(event) {
+            const productId = event.target.dataset.id;
+            if (event.target.classList.contains('increase-quantity')) {
+                changeQuantity(productId, 1);
+            } else if (event.target.classList.contains('decrease-quantity')) {
+                changeQuantity(productId, -1);
+            }
+        }
+
+        // --- Initialization ---
+
+        // 1. Attach event listeners to all 'Add to Cart' buttons
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', handleAddToCart);
+        });
+
+        // 2. Attach event listeners for opening and closing the cart
+        openCartBtn.addEventListener('click', () => toggleCart(true));
+        closeCartBtn.addEventListener('click', () => toggleCart(false));
+        cartOverlay.addEventListener('click', () => toggleCart(false)); // Close on overlay click
+
+        // 3. Initial load of cart count and content
+        updateCartCount();
+        renderCart();
+
+        // Optional: Checkout button alert
+        document.getElementById('checkout-btn').addEventListener('click', () => {
+            if (cart.length > 0) {
+                alert('Proceeding to checkout! Total: ' + cartTotalSpan.textContent);
+                // In a real application, this would redirect to a checkout page
+            } else {
+                alert('Your cart is empty. Add some delicious items first!');
+            }
+        });
+    </script>
+</body>
+</html>
